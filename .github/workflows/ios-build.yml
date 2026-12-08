@@ -22,7 +22,7 @@ jobs:
       - name: Build iOS release (no code signing)
         run: |
           set -o pipefail
-          if ! flutter build ios --release --no-codesign --verbose > build.log 2>&1; then
+          if ! flutter build ios --release --no-codesign --no-tree-shake-icons --verbose > build.log 2>&1; then
             echo "::group::Xcode errors"
             grep -nE "error:|\*\* BUILD FAILED|xcodebuild: error" build.log | head -60 || true
             echo "::endgroup::"
