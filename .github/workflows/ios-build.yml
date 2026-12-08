@@ -20,7 +20,24 @@ jobs:
         run: flutter pub get
 
       - name: Build iOS release (no code signing)
-        run: flutter build ios --release --no-codesign
+        run: |
+          set -o pipefail
+          if ! flutter build ios --release --no-codesign --verbose > build.log 2>&1; then
+            echo "::group::Xcode errors"
+            grep -nE "error:|\*\* BUILD FAILED|xcodebuild: error" build.log | head -60 || true
+            echo "::endgroup::"
+            echo "::group::Last 80 lines of build log"
+            tail -80 build.log
+            echo "::endgroup::"
+            exit 1
+          fi
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ios-build-log
+          path: build.log
 
       - name: Package IPA
         run: |
