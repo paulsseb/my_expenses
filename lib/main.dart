@@ -3,8 +3,9 @@ import 'package:my_expenses/screens/home_page.dart';
 
 import 'db/offline_db_provider.dart';
 
-void main() {
-  OfflineDbProvider.provider.initDB();
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await OfflineDbProvider.provider.initDB();
   runApp(const MyApp());
 }
 
