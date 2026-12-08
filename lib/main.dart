@@ -10,7 +10,7 @@ void main() async {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key}); // ✅ Correct null safety
+  const MyApp({Key? key}) : super(key: key);
 
   @override
   Widget build(BuildContext context) {

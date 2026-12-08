@@ -1,9 +1,10 @@
-import 'package:flutter/material.dart';
 import 'package:my_expenses/screens/category.dart';
+import 'package:my_expenses/screens/report.dart';
 import 'package:my_expenses/screens/dashboard_page.dart';
+import 'package:flutter/material.dart';
 
 class HomePage extends StatefulWidget {
-  const HomePage({super.key});
+  const HomePage({Key? key}) : super(key: key);
 
   @override
   _HomePageState createState() => _HomePageState();
@@ -11,7 +12,7 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage>
     with SingleTickerProviderStateMixin {
-  late TabController _tabController; // Use 'late' to avoid null safety issues.
+  late TabController _tabController;
 
   final List<String> _tabs = ["Home", "Category", "Report"];
 
@@ -22,38 +23,26 @@ class _HomePageState extends State<HomePage>
   }
 
   @override
-  void dispose() {
-    _tabController.dispose(); // Dispose of the controller to avoid memory leaks.
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Expense Manager"),
-        bottom: TabBar(
-          controller: _tabController,
-          tabs: const [
-            Tab(icon: Icon(Icons.home)),
-            Tab(icon: Icon(Icons.category)),
-            Tab(icon: Icon(Icons.report)),
-          ],
-        ),
-      ),
-      body: TabBarView(
-        controller: _tabController,
-        children: [
-          const DashboardPage(), // Removed 'const' if DashboardPage isn't a constant widget.
-          CategoryPage(), 
-          Center(
-            child: Text(
-              "Reports",
-              style: Theme.of(context).textTheme.headlineLarge,
-            ),
+        appBar: AppBar(
+          title: const Text("Expense Manager"),
+          bottom: TabBar(
+            controller: _tabController,
+            tabs: const [
+              Tab(icon: Icon(Icons.home)),
+              Tab(icon: Icon(Icons.category)),
+              Tab(icon: Icon(Icons.report)),
+            ],
           ),
-        ],
-      ),
-    );
+        ),
+        body: TabBarView(
+          controller: _tabController,
+          children: <Widget>[
+            const DashboardPage(),
+            CategoryPage(),
+            ReportPage(),
+          ],
+        ));
   }
 }
